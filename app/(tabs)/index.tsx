@@ -1,8 +1,11 @@
-import { Platform, StyleSheet, View, Button, Alert } from 'react-native';
+import { Platform, StyleSheet, View, Button, Alert, TextInput } from 'react-native';
 import * as SMS from 'expo-sms';
+import {Link} from 'expo-router';
+import { useState } from 'react';
 
 export default function HomeScreen() {
   const id = ['0123456789', '9876543210'];
+  const [text, onChangeText] = useState("Hello!");
 
   function askToSend(){
     Alert.alert("SmS Send", "Send: "+id, [
@@ -18,7 +21,7 @@ export default function HomeScreen() {
   async function handlePressButtonAsync(){
     const { result } = await SMS.sendSMSAsync(
       id,
-      'My sample HelloWorld message',
+      text,
       {
         attachments: {
           uri: 'https://lms.latrobe.edu.au/theme/image.php/latrobe/theme_latrobe/1770070504/logo-white',
@@ -38,7 +41,17 @@ export default function HomeScreen() {
     <View style = {styles.header}>
       <View style = {styles.containerRow}>
         <Button title="send" onPress={()=>askToSend()}/>
+      
+        <Link href="./contacts" asChild>
+          <Button title='Contacts'></Button>
+        </Link>
       </View>
+
+      <TextInput
+        onChangeText={onChangeText}
+        value={text}
+        style={{backgroundColor:"white"}}
+      />
     </View>
   );
 }
