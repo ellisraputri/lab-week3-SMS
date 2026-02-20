@@ -1,10 +1,10 @@
-import { Platform, StyleSheet, View, Button, Alert, TextInput } from 'react-native';
+import { Link, useLocalSearchParams } from 'expo-router';
 import * as SMS from 'expo-sms';
-import {Link} from 'expo-router';
 import { useState } from 'react';
+import { Alert, Button, StyleSheet, TextInput, View } from 'react-native';
 
 export default function HomeScreen() {
-  const id = ['0123456789', '9876543210'];
+  const {id} = useLocalSearchParams<{id: ["123456789", "987654321"]}>();
   const [text, onChangeText] = useState("Hello!");
 
   function askToSend(){
